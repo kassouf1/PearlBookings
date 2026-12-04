@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Pearl — Bookings</title>
+<meta name="description" content="DJ Pearl — professional DJ for weddings, private parties & events. Check availability and book your date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --white: #ffffff;
+    --blush: #fdf1f5;
+    --blush-2: #fbe6ee;
+    --pink: #d94f7c;
+    --pink-deep: #b9295a;
+    --pink-soft: #f4c9d9;
+    --ink: #221c21;
+    --grey: #837c84;
+    --line: rgba(34,28,33,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    letter-spacing:0.002em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  ::selection{ background:var(--pink-soft); color:var(--pink-deep); }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.3em;
+    font-size:0.72rem;
+    color:var(--pink);
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+  .accent{ color:var(--pink); font-style:italic; font-weight:600; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 38px;
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:0.74rem;
+    font-weight:600;
+    font-family:'Poppins', sans-serif;
+    background:transparent;
+    cursor:pointer;
+    transition:background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .25s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--white); transform:translateY(-2px); box-shadow:0 10px 24px -10px rgba(34,28,33,0.4); }
+  .btn.filled{ background:var(--pink); border-color:var(--pink); color:var(--white); }
+  .btn.filled:hover{ background:var(--pink-deep); border-color:var(--pink-deep); box-shadow:0 12px 28px -10px rgba(217,79,124,0.55); }
+  .btn.light{ border-color:rgba(255,255,255,0.7); color:var(--white); }
+  .btn.light:hover{ background:var(--white); color:var(--ink); }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px 6vw;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    padding:16px 6vw;
+    box-shadow:0 4px 24px -8px rgba(34,28,33,0.1);
+  }
+  .logo{
+    font-family:'Playfair Display', serif;
+    font-size:1.5rem;
+    letter-spacing:0.04em;
+    font-weight:600;
+  }
+  header:not(.scrolled) .logo{ color:var(--white); }
+  header:not(.scrolled) .logo span{ color:var(--pink-soft); }
+  .logo span{ color:var(--pink); font-style:italic; }
+  nav ul{ display:flex; gap:38px; list-style:none; }
+  nav a{
+    font-size:0.76rem;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+  }
+  header:not(.scrolled) nav a{ color:var(--white); }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--pink); transition:width .3s ease;
+  }
+  nav a:hover::after{ width:100%; }
+  .nav-cta{ display:none; }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1100; }
+  .burger span{ width:26px; height:2px; background:var(--ink); display:block; transition:.3s;}
+  header:not(.scrolled) .burger span{ background:var(--white); }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:640px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-img-wrap{ position:absolute; inset:0; will-change:transform; }
+  .hero-img{
+    width:100%; height:118%;
+    object-fit:cover;
+    object-position:50% 22%;
+    filter:saturate(1.02) brightness(0.92);
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(34,20,26,0.45) 0%, rgba(34,20,26,0.1) 30%, rgba(34,20,26,0.55) 75%, var(--white) 100%),
+      linear-gradient(100deg, rgba(217,79,124,0.22), transparent 50%);
+    z-index:1;
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%;
+    padding:0 6vw 90px;
+    display:flex; flex-direction:column; gap:20px;
+  }
+  .hero-content h1{
+    font-size:clamp(3.2rem, 8.5vw, 6.6rem);
+    line-height:1;
+    color:var(--white);
+  }
+  .hero-content h1 em{
+    font-style:italic;
+    color:var(--pink-soft);
+  }
+  .hero-sub{
+    max-width:460px;
+    font-size:1.05rem;
+    color:rgba(255,255,255,0.85);
+    font-weight:300;
+    line-height:1.65;
+  }
+  .hero-cta{ display:flex; gap:18px; margin-top:10px; flex-wrap:wrap; }
+  .scroll-cue{
+    position:absolute; bottom:26px; right:6vw; z-index:2;
+    writing-mode:vertical-rl;
+    font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; font-weight:500;
+    color:rgba(255,255,255,0.75);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{ content:''; width:1px; height:50px; background:linear-gradient(rgba(255,255,255,0.7), transparent); }
+
+  /* ===== MARQUEE ===== */
+  .marquee{
+    position:relative; z-index:3;
+    border-top:1px solid var(--pink-soft); border-bottom:1px solid var(--pink-soft);
+    background:var(--blush);
+    overflow:hidden;
+    padding:20px 0;
+  }
+  .marquee-track{
+    display:flex; width:max-content;
+    animation:scrollMarquee 34s linear infinite;
+  }
+  .marquee-track span{
+    display:flex; align-items:center;
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+    font-size:1.35rem; letter-spacing:0.01em;
+    padding:0 2.2rem;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .marquee-track span.hi{ color:var(--pink); }
+  .marquee-track span::after{ content:'•'; margin-left:2.2rem; color:var(--pink); font-size:1rem; font-style:normal; }
+  @keyframes scrollMarquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:130px 0; position:relative; }
+  .section-head{ margin-bottom:60px; max-width:620px; }
+  .section-head .eyebrow{ margin-bottom:14px; display:block; }
+  .section-head h2{ font-size:clamp(2.2rem, 4vw, 3.4rem); line-height:1.1; }
+  .divider{ width:60px; height:2px; background:var(--pink); margin:24px 0; }
+
+  /* ===== ABOUT ===== */
+  #about{ background:var(--white); }
+  #about .wrap{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:80px;
+    align-items:center;
+  }
+  .about-img-wrap{
+    position:relative;
+    max-width:420px;
+  }
+  .about-img-wrap::before{
+    content:'';
+    position:absolute; top:18px; left:18px; right:-18px; bottom:-18px;
+    border:1.5px solid var(--pink);
+    z-index:-1;
+  }
+  .about-img-wrap img{
+    width:100%; aspect-ratio:3/4; object-fit:cover;
+    box-shadow:0 30px 60px -24px rgba(34,28,33,0.35);
+  }
+  .about-text p{
+    font-size:1.05rem; line-height:1.85; color:var(--grey); margin-bottom:20px; font-weight:300;
+  }
+  .about-text p strong{ color:var(--ink); font-weight:600;}
+
+  /* ===== SERVICES ===== */
+  #services{ background:var(--blush); }
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .service-card{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:42px 30px;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .service-card:hover{ transform:translateY(-6px); box-shadow:0 24px 46px -20px rgba(34,28,33,0.22); border-color:var(--pink-soft); }
+  .service-card.highlight{ background:var(--pink); border-color:var(--pink); }
+  .service-num{ color:var(--pink); font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; margin-bottom:26px; display:block;}
+  .service-card.highlight .service-num{ color:rgba(255,255,255,0.65); }
+  .service-card h3{ font-size:1.5rem; margin-bottom:14px; }
+  .service-card.highlight h3, .service-card.highlight p{ color:var(--white); }
+  .service-card p{ color:var(--grey); font-size:0.92rem; line-height:1.7; font-weight:300; }
+
+  .services-grid.show .service-card:nth-child(1){ transition-delay:.05s; }
+  .services-grid.show .service-card:nth-child(2){ transition-delay:.15s; }
+  .services-grid.show .service-card:nth-child(3){ transition-delay:.25s; }
+  .services-grid.show .service-card:nth-child(4){ transition-delay:.35s; }
+
+  /* ===== LIVE STRIP ===== */
+  .strip{
+    position:relative;
+    height:64vh;
+    min-height:440px;
+    display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .strip-photo{ position:absolute; inset:0; }
+  .strip img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%;
+  }
+  .strip::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(34,20,26,0.82) 0%, rgba(34,20,26,0.35) 48%, rgba(185,41,90,0.3) 100%);
+  }
+  .strip-text{
+    position:relative; z-index:2;
+    padding:0 6vw;
+    max-width:600px;
+  }
+  .strip-text .quote-mark{ font-family:'Playfair Display',serif; font-size:4.5rem; color:var(--pink-soft); line-height:0; display:block; margin-bottom:10px; }
+  .strip-text p{ font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1.35; color:var(--white); font-style:italic; font-family:'Playfair Display',serif; font-weight:500; }
+  .strip-text .eyebrow{ margin-bottom:18px; display:block; color:var(--pink-soft); }
+
+  /* ===== AVAILABILITY ===== */
+  #availability{ background:var(--white); }
+  #availability .wrap{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+  .cal-card{
+    border:1px solid var(--line); padding:34px;
+    background:var(--blush);
+    box-shadow:0 30px 60px -30px rgba(34,28,33,0.18);
+  }
+  .cal-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+  .cal-head h3{ font-size:1.4rem; }
+  .cal-nav{ display:flex; gap:12px; }
+  .cal-nav button{
+    background:var(--white); border:1px solid var(--line); color:var(--ink);
+    width:34px; height:34px; cursor:pointer; font-size:0.9rem;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .cal-nav button:hover{ border-color:var(--pink); color:var(--pink); }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; }
+  .cal-grid .dow{ font-size:0.65rem; letter-spacing:0.08em; color:var(--grey); text-transform:uppercase; padding-bottom:8px; font-weight:600; }
+  .cal-grid .day{
+    aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+    font-size:0.82rem; border-radius:50%; color:var(--grey); position:relative; font-weight:500;
+  }
+  .cal-grid .day.booked{
+    background:var(--pink);
+    color:var(--white);
+    font-weight:600;
+  }
+  .cal-grid .day.open{ color:var(--ink); }
+  .cal-grid .day.past{ opacity:0.3; }
+  .cal-legend{ display:flex; gap:24px; margin-top:22px; font-size:0.78rem; color:var(--grey); font-weight:400; }
+  .legend-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:8px; }
+  .legend-dot.booked{ background:var(--pink); }
+  .legend-dot.open{ background:transparent; border:1px solid var(--grey); }
+  .avail-note{ color:var(--grey); font-size:0.98rem; line-height:1.8; }
+  .avail-note h3{ color:var(--ink); font-size:1.9rem; margin-bottom:18px; }
+
+  /* ===== BOOKING FORM ===== */
+  #booking{ position:relative; background:var(--blush); }
+  #booking .wrap{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:70px; position:relative; z-index:1; }
+  .booking-side p{ color:var(--grey); line-height:1.8; margin-bottom:28px; font-size:1rem; }
+  .contact-line{ display:flex; gap:14px; align-items:baseline; margin-bottom:16px; font-size:0.95rem; }
+  .contact-line span.label{ color:var(--pink); text-transform:uppercase; font-size:0.7rem; letter-spacing:0.12em; width:84px; flex-shrink:0; font-weight:700; }
+  form{ display:grid; grid-template-columns:1fr 1fr; gap:26px; background:var(--white); padding:44px; box-shadow:0 30px 70px -30px rgba(34,28,33,0.18); }
+  .field{ display:flex; flex-direction:column; gap:10px; }
+  .field.full{ grid-column:1 / -1; }
+  label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--grey); font-weight:600; }
+  input, select, textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1.5px solid var(--line);
+    padding:10px 2px;
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-size:0.98rem;
+    font-weight:300;
+    outline:none;
+    transition:border-color .25s ease;
+  }
+  input::placeholder, textarea::placeholder{ color:#c4bdc1; }
+  input:focus, select:focus, textarea:focus{ border-color:var(--pink); }
+  select{ appearance:none; cursor:pointer; }
+  textarea{ resize:none; min-height:90px; }
+  form .btn{ grid-column:1 / -1; width:fit-content; margin-top:10px; }
+  .form-note{ grid-column:1/-1; font-size:0.78rem; color:var(--grey); margin-top:-10px; }
+  .form-success{ display:none; grid-column:1/-1; color:var(--pink-deep); font-size:0.95rem; padding-top:8px; font-weight:500; }
+
+  /* ===== EMAIL PROVIDER MODAL ===== */
+  .email-modal{
+    display:none;
+    position:fixed; inset:0; z-index:1200;
+    background:rgba(34,28,33,0.55);
+    align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .email-modal.open{ display:flex; }
+  .email-modal-card{
+    background:var(--white);
+    max-width:420px; width:100%;
+    padding:40px;
+    box-shadow:0 40px 80px -24px rgba(34,28,33,0.4);
+  }
+  .email-modal-card h3{ font-size:1.6rem; margin:10px 0 14px; }
+  .email-modal-card p{ color:var(--grey); font-size:0.92rem; line-height:1.6; margin-bottom:24px; }
+  .email-options{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
+  .email-option{
+    padding:13px 10px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-size:0.82rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:border-color .25s ease, background .25s ease, color .25s ease;
+  }
+  .email-option:hover{ border-color:var(--pink); background:var(--pink); color:var(--white); }
+  .email-modal-cancel{
+    width:100%;
+    background:none; border:none;
+    color:var(--grey);
+    font-size:0.82rem;
+    text-decoration:underline;
+    cursor:pointer;
+    padding:6px 0;
+  }
+  .email-modal-cancel:hover{ color:var(--ink); }
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:70px 0 34px;
+    position:relative;
+    background:var(--white);
+  }
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:40px; margin-bottom:60px; }
+  .footer-tagline{ font-family:'Playfair Display', serif; font-style:italic; font-size:2.1rem; max-width:480px; }
+  .footer-social{ display:flex; gap:22px; }
+  .footer-social a{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:4px; transition:color .25s ease, border-color .25s ease; }
+  .footer-social a:hover{ color:var(--pink); border-color:var(--pink); }
+  .footer-bottom{ display:flex; justify-content:space-between; color:var(--grey); font-size:0.75rem; flex-wrap:wrap; gap:10px; font-weight:400; }
+
+  /* ===== REVEAL ANIM ===== */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px){
+    nav ul{ display:none; }
+    .burger{ display:flex; }
+    #about .wrap, #availability .wrap, #booking .wrap{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    form{ grid-template-columns:1fr; padding:32px 24px; }
+    .about-img-wrap{ max-width:360px; }
+    .footer-top{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width:600px){
+    .services-grid{ grid-template-columns:1fr; }
+    .hero-cta{ flex-direction:column; }
+    .btn{ text-align:center; justify-content:center; }
+    section{ padding:90px 0; }
+    .marquee-track span{ font-size:1.1rem; padding:0 1.3rem; }
+    .email-options{ grid-template-columns:1fr; }
+    .email-modal-card{ padding:30px 24px; }
+  }
+
+  /* mobile nav drawer */
+  .mobile-nav{
+    position:fixed; inset:0; background:var(--white);
+    z-index:1050;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+    transform:translateY(-100%); transition:transform .45s ease;
+  }
+  .mobile-nav.open{ transform:translateY(0); }
+  .mobile-nav a{ font-family:'Playfair Display',serif; font-size:2rem; color:var(--ink); }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">DJ <span>Pearl</span></div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Events</a></li>
+      <li><a href="#availability">Availability</a></li>
+      <li><a href="https://www.instagram.com/dj_pearll?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </nav>
+  <a href="#booking" class="btn nav-cta">Book Now</a>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about">About</a>
+  <a href="#services">Events</a>
+  <a href="#availability">Availability</a>
+  <a href="#booking">Book Now</a>
+  <a href="https://www.instagram.com/dj_pearll?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+</div>
+
+<section class="hero">
+  <div class="hero-img-wrap" id="heroImgWrap">
+    <img src="images/hero.jpg" alt="DJ Pearl" class="hero-img">
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow" style="color:var(--pink-soft);">Open format DJ &nbsp;·&nbsp; Weddings &amp; Private Events</span>
+    <h1>DJ <em>Pearl</em></h1>
+    <p class="hero-sub">Elevated sound and curated sets for the nights that matter most. Based worldwide, booking globally.</p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn filled">Book Your Date</a>
+      <a href="#availability" class="btn light">Check Availability</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="hi">Weddings</span><span>Private Parties</span><span class="hi">Engagements</span><span>Festivals</span><span class="hi">Proms</span><span>Corporate</span>
+    <span class="hi">Weddings</span><span>Private Parties</span><span class="hi">Engagements</span><span>Festivals</span><span class="hi">Proms</span><span>Corporate</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-img-wrap reveal">
+      <img src="images/hero.jpg" alt="DJ Pearl portrait">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About</span>
+      <div class="divider"></div>
+      <h2 style="margin-bottom:22px;">Music curated <span class="accent">with intention</span></h2>
+      <p>DJ Pearl doesn't just play songs — she <strong>reads the room</strong>. Every set is built in real time, shaped by the energy of the crowd and the story of the night, so the focus stays on the people celebrating, not the person behind the decks.</p>
+      <p>From the first song of a ceremony to the last dance of the reception, every transition is deliberate. The goal is simple: a night your guests are still talking about long after it's over.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Available for every <span class="accent">occasion</span></h2>
+    </div>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card highlight">
+      <span class="service-num">01</span>
+      <h3>Weddings</h3>
+      <p>From ceremony through the final dance — seamless transitions, timeline coordination, and a soundtrack tailored to you.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3>Engagements</h3>
+      <p>Intimate gatherings or elaborate celebrations — a refined atmosphere that matches the tone of your evening.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3>Proms &amp; Formals</h3>
+      <p>High-energy, trend-focused sets that keep the dance floor full all night long.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <h3>Private Parties</h3>
+      <p>Birthdays, anniversaries, and milestones — plus professional sound system provision on request.</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-photo">
+    <img src="images/live.jpg" alt="DJ Pearl performing live at sunset">
+  </div>
+  <div class="strip-text reveal">
+    <span class="eyebrow">Live</span>
+    <span class="quote-mark">"</span>
+    <p>The best nights aren't the loudest ones — they're the ones where every song feels like it was chosen just for you.</p>
+  </div>
+</div>
+
+<section id="availability">
+  <div class="wrap">
+    <div class="avail-note reveal">
+      <span class="eyebrow">Availability</span>
+      <div class="divider"></div>
+      <h3>Lock in your date early</h3>
+      <p>Weekends and peak season dates (May–October) book up fastest. The calendar is updated weekly — highlighted dates are already reserved. Don't see your date blocked? Reach out below to get it held.</p>
+      <div style="margin-top:28px;">
+        <a href="#booking" class="btn">Request This Date</a>
+      </div>
+    </div>
+    <div class="cal-card reveal">
+      <div class="cal-head">
+        <h3 id="calMonthLabel">Month</h3>
+        <div class="cal-nav">
+          <button id="prevMonth" aria-label="Previous month">&#8249;</button>
+          <button id="nextMonth" aria-label="Next month">&#8250;</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="legend-dot booked"></i>Booked</span>
+        <span><i class="legend-dot open"></i>Open</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="booking-side reveal">
+      <span class="eyebrow">Booking</span>
+      <div class="divider"></div>
+      <h2 style="margin-bottom:22px;">Let's make it <span class="accent">unforgettable</span></h2>
+      <p>Tell us a bit about your event and we'll get back to you within 48 hours with availability and a custom quote.</p>
+      <div class="contact-line"><span class="label">Email</span><a href="mailto:djjpearl@gmail.com">djjpearl@gmail.com</a></div>
+      <div class="contact-line"><span class="label">Instagram</span><a href="https://www.instagram.com/dj_pearll?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@dj_pearll</a></div>
+      <div class="contact-line"><span class="label">Based In</span><span>Available worldwide</span></div>
+      <p style="margin-top:28px; font-size:0.92rem; color:var(--grey);">Prefer not to fill out a form? <a href="https://www.instagram.com/dj_pearll?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" style="color:var(--pink); font-weight:600;">DM us on Instagram</a> instead.</p>
+    </div>
+
+    <form id="bookingForm" class="reveal">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jane@email.com" required>
+      </div>
+      <div class="field">
+        <label for="eventType">Event Type</label>
+        <select id="eventType" name="eventType" required>
+          <option value="" disabled selected>Select one</option>
+          <option>Wedding</option>
+          <option>Engagement</option>
+          <option>Prom / Formal</option>
+          <option>Private Party</option>
+          <option>Corporate</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="package">Package</label>
+        <select id="package" name="package" required>
+          <option value="" disabled selected>Select one</option>
+          <option>DJ Only</option>
+          <option>DJ + Sound System</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="eventDate">Event Date</label>
+        <input type="date" id="eventDate" name="eventDate" required>
+      </div>
+      <div class="field">
+        <label for="guests">Estimated Guests</label>
+        <input type="number" id="guests" name="guests" placeholder="150" min="1">
+      </div>
+      <div class="field full">
+        <label for="venue">Venue / Location</label>
+        <input type="text" id="venue" name="venue" placeholder="Venue name, city">
+      </div>
+      <div class="field full">
+        <label for="details">Tell us about your event</label>
+        <textarea id="details" name="details" placeholder="Vibe, must-play songs, timeline notes..."></textarea>
+      </div>
+      <p class="form-note">Choose where to send your request from — everything will be pre-filled.</p>
+      <button type="submit" class="btn filled">Submit Request</button>
+      <p class="form-success" id="formSuccess">Thank you! Just hit send in the window that opened.</p>
+    </form>
+  </div>
+</section>
+
+<div class="email-modal" id="emailModal">
+  <div class="email-modal-card">
+    <span class="eyebrow">Send from</span>
+    <h3>Choose your email</h3>
+    <p>We'll open a pre-filled message to djjpearl@gmail.com — just pick where you'd like to send it from.</p>
+    <div class="email-options">
+      <button type="button" class="email-option" data-provider="gmail">Gmail</button>
+      <button type="button" class="email-option" data-provider="outlook">Outlook</button>
+      <button type="button" class="email-option" data-provider="yahoo">Yahoo Mail</button>
+    </div>
+    <button type="button" class="email-modal-cancel" id="emailModalCancel">Cancel</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-tagline">Let's make it <span class="accent">unforgettable</span>.</div>
+      <div class="footer-social">
+        <a href="mailto:djjpearl@gmail.com">Email</a>
+        <a href="https://www.instagram.com/dj_pearll?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+        <a href="#booking">Book Now</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> DJ Pearl. All rights reserved.</span>
+      <span>Site crafted for unforgettable nights.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Hero parallax
+  const heroImgWrap = document.getElementById('heroImgWrap');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) {
+          heroImgWrap.style.transform = `translateY(${y * 0.22}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // ===== Availability calendar =====
+  const bookedDates = new Set([
+    // YYYY-M-D (month is 0-indexed) — sample reserved dates, update as real bookings come in
+    `${new Date().getFullYear()}-${new Date().getMonth()}-${Math.min(new Date().getDate()+3, 27)}`,
+    `${new Date().getFullYear()}-${new Date().getMonth()}-${Math.min(new Date().getDate()+10, 27)}`,
+    `${new Date().getFullYear()}-${new Date().getMonth()+1}-5`,
+    `${new Date().getFullYear()}-${new Date().getMonth()+1}-18`,
+  ]);
+
+  let viewDate = new Date();
+  viewDate.setDate(1);
+
+  const monthLabel = document.getElementById('calMonthLabel');
+  const calGrid = document.getElementById('calGrid');
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const dowNames = ["S","M","T","W","T","F","S"];
+
+  function renderCalendar(){
+    calGrid.innerHTML = '';
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    monthLabel.textContent = `${monthNames[month]} ${year}`;
+
+    dowNames.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'dow';
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    for(let i=0; i<firstDay; i++){
+      calGrid.appendChild(document.createElement('div'));
+    }
+
+    for(let day=1; day<=daysInMonth; day++){
+      const cell = document.createElement('div');
+      cell.className = 'day';
+      cell.textContent = day;
+      const cellDate = new Date(year, month, day);
+      const key = `${year}-${month}-${day}`;
+
+      if(cellDate < today){
+        cell.classList.add('past');
+      }
+      if(bookedDates.has(key)){
+        cell.classList.add('booked');
+        cell.title = 'Booked';
+      } else {
+        cell.classList.add('open');
+        cell.title = 'Open';
+      }
+      calGrid.appendChild(cell);
+    }
+  }
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    renderCalendar();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    renderCalendar();
+  });
+
+  renderCalendar();
+
+  // ===== Booking form -> choose email provider, then send =====
+  const form = document.getElementById('bookingForm');
+  const successMsg = document.getElementById('formSuccess');
+  const emailModal = document.getElementById('emailModal');
+  const emailModalCancel = document.getElementById('emailModalCancel');
+  const BOOKING_EMAIL = 'djjpearl@gmail.com';
+  let pendingSubject = '';
+  let pendingBody = '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    pendingSubject = `Booking Inquiry — ${data.eventType || 'Event'} on ${data.eventDate || 'TBD'}`;
+    pendingBody =
+`New booking inquiry from DJ Pearl's website
+
+Name: ${data.name || ''}
+Email: ${data.email || ''}
+Event Type: ${data.eventType || ''}
+Package: ${data.package || ''}
+Event Date: ${data.eventDate || ''}
+Estimated Guests: ${data.guests || ''}
+Venue / Location: ${data.venue || ''}
+
+Details:
+${data.details || ''}`;
+
+    emailModal.classList.add('open');
+  });
+
+  function openProvider(provider){
+    const to = encodeURIComponent(BOOKING_EMAIL);
+    const subject = encodeURIComponent(pendingSubject);
+    const body = encodeURIComponent(pendingBody);
+    let url;
+
+    if(provider === 'gmail'){
+      url = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+    } else if(provider === 'outlook'){
+      url = `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${subject}&body=${body}`;
+    } else {
+      url = `https://compose.mail.yahoo.com/?to=${to}&subject=${subject}&body=${body}`;
+    }
+
+    window.open(url, '_blank', 'noopener');
+    emailModal.classList.remove('open');
+    successMsg.style.display = 'block';
+    form.reset();
+  }
+
+  document.querySelectorAll('.email-option').forEach(btn => {
+    btn.addEventListener('click', () => openProvider(btn.dataset.provider));
+  });
+  emailModalCancel.addEventListener('click', () => emailModal.classList.remove('open'));
+  emailModal.addEventListener('click', (e) => {
+    if(e.target === emailModal) emailModal.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
